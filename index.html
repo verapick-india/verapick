@@ -1,0 +1,1147 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERA PICK — Unbiased Fragrance, Skincare & Hair Care Comparisons</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0a0a0c;
+      --bg-card: #121216;
+      --bg-elevated: #18181d;
+      --border-hairline: #24242b;
+      --text-ivory: #f4f4f6;
+      --text-silver: #9494a0;
+      --accent-gold: #d4af37;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .editorial-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.42);
+      box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.85);
+    }
+    /* Minimalist Champagne Gold Range Slider */
+    input[type="range"].editorial-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: #272730;
+      outline: none;
+    }
+    input[type="range"].editorial-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #d4af37;
+      border: 2px solid #0a0a0c;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].editorial-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].editorial-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #d4af37;
+      border: 2px solid #0a0a0c;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#d4af37]/25 selection:text-[#f4f4f6] overflow-x-hidden">
+
+  <!-- Minimalist Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0a0c]/90 backdrop-blur-xl border-b border-[#24242b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" onclick="resetAllFilters(); return true;" class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-lg border border-[#d4af37]/60 bg-[#121216] flex items-center justify-center font-editorial font-bold text-lg text-[#d4af37]">V</span>
+        <div class="flex items-baseline gap-2">
+          <span class="font-semibold tracking-[0.22em] text-sm sm:text-base text-[#f4f4f6]">VERA PICK</span>
+          <span class="hidden sm:inline-block text-[10px] tracking-[0.18em] uppercase text-[#9494a0]">India</span>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-5 sm:gap-7 text-xs font-medium tracking-wide text-[#9494a0]">
+        <a href="#sec-perfumes" class="hidden md:inline hover:text-[#f4f4f6] transition">Perfumes</a>
+        <a href="#sec-clones" class="hidden md:inline hover:text-[#f4f4f6] transition">Clones</a>
+        <a href="#sec-skincare" class="hidden md:inline hover:text-[#f4f4f6] transition">Skincare</a>
+        <a href="#sec-haircare" class="hidden md:inline hover:text-[#f4f4f6] transition">Hair Care</a>
+        <a href="#ask-section" class="px-4 py-2 rounded-lg border border-[#d4af37]/50 text-[#d4af37] hover:bg-[#d4af37] hover:text-[#0a0a0c] transition font-semibold">
+          Ask
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section: Editorial Search & Custom Budget Filter -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-8 pt-12 pb-10 text-center">
+    <p class="text-[11px] uppercase tracking-[0.24em] text-[#d4af37] font-medium mb-3">
+      Curated Comparisons • Verified Value • Zero Fluff
+    </p>
+
+    <h1 class="font-editorial text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08] text-[#f4f4f6] mb-4">
+      The Art of Buying <span class="italic font-semibold text-[#d4af37]">Smarter.</span>
+    </h1>
+
+    <p class="text-[#9494a0] text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+      Compare luxury fragrance clones, daily scents, clinical skincare, and salon hair care side by side. Filter by your exact budget or type any <span class="text-[#f4f4f6] font-medium">"Product A vs Product B"</span> query below.
+    </p>
+
+    <!-- Smart Instant Search Bar -->
+    <div class="max-w-2xl mx-auto">
+      <div class="flex items-center bg-[#121216] border border-[#24242b] focus-within:border-[#d4af37]/70 rounded-xl px-4 py-3.5 transition">
+        <svg class="w-4 h-4 text-[#9494a0] mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search any brand, clone, or 'Product A vs Product B'..."
+          class="w-full bg-transparent text-[#f4f4f6] placeholder-[#686875] text-sm focus:outline-none"
+        />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-xs px-2.5 py-1 rounded-md bg-[#1c1c22] text-[#9494a0] hover:text-[#f4f4f6] ml-2 transition">
+          Clear
+        </button>
+      </div>
+
+      <!-- Minimal Quick Search Tags -->
+      <div class="flex flex-wrap justify-center gap-2 mt-3.5 text-xs">
+        <span class="text-[#686875] py-1">Popular:</span>
+        <button onclick="quickSearch('Creed Aventus')" class="px-3 py-1 rounded-full bg-[#121216] text-[#9494a0] border border-[#24242b] hover:border-[#d4af37]/50 hover:text-[#f4f4f6] transition">Creed Aventus Clone</button>
+        <button onclick="quickSearch('Rasasi Hawas vs Afnan 9 PM')" class="px-3 py-1 rounded-full bg-[#121216] text-[#9494a0] border border-[#24242b] hover:border-[#d4af37]/50 hover:text-[#f4f4f6] transition">Hawas vs 9 PM</button>
+        <button onclick="quickSearch('Ahmed Al Maghribi')" class="px-3 py-1 rounded-full bg-[#121216] text-[#9494a0] border border-[#24242b] hover:border-[#d4af37]/50 hover:text-[#f4f4f6] transition">Ahmed Al Maghribi</button>
+        <button onclick="quickSearch('Niacinamide')" class="px-3 py-1 rounded-full bg-[#121216] text-[#9494a0] border border-[#24242b] hover:border-[#d4af37]/50 hover:text-[#f4f4f6] transition">Niacinamide Serums</button>
+        <button onclick="quickSearch('Olaplex')" class="px-3 py-1 rounded-full bg-[#121216] text-[#9494a0] border border-[#24242b] hover:border-[#d4af37]/50 hover:text-[#f4f4f6] transition">Olaplex Alternative</button>
+      </div>
+    </div>
+
+    <!-- Sleek Custom Budget Bar -->
+    <div class="max-w-4xl mx-auto mt-8 rounded-2xl bg-[#121216] border border-[#24242b] p-5 sm:p-6 text-left">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#24242b]">
+        <div>
+          <h2 class="text-xs uppercase tracking-[0.16em] font-semibold text-[#f4f4f6]">Filter by Budget</h2>
+          <p class="text-xs text-[#9494a0] mt-0.5">Select a price bracket or slide to set your maximum spend in INR</p>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <span id="budgetActiveBadge" class="text-xs font-medium px-3 py-1 rounded-md bg-[#18181d] text-[#d4af37] border border-[#d4af37]/30">
+            All Budgets (28 Comparisons)
+          </span>
+          <button id="resetBudgetBtn" onclick="resetBudget()" class="hidden text-xs px-2.5 py-1 rounded-md bg-[#1c1c22] hover:bg-[#25252d] text-[#9494a0] hover:text-[#f4f4f6] transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Budget Pills -->
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button data-preset="all" onclick="setBudgetPreset('all', 0, 99999)" class="budget-pill px-3.5 py-2 rounded-lg text-xs font-medium border transition bg-[#d4af37] text-[#0a0a0c] border-[#d4af37]">
+          All Budgets
+        </button>
+        <button data-preset="u500" onclick="setBudgetPreset('u500', 0, 500)" class="budget-pill px-3.5 py-2 rounded-lg text-xs font-medium border transition bg-[#18181d] text-[#9494a0] border-[#24242b] hover:border-[#d4af37]/40 hover:text-[#f4f4f6]">
+          Under ₹500
+        </button>
+        <button data-preset="500-1500" onclick="setBudgetPreset('500-1500', 500, 1500)" class="budget-pill px-3.5 py-2 rounded-lg text-xs font-medium border transition bg-[#18181d] text-[#9494a0] border-[#24242b] hover:border-[#d4af37]/40 hover:text-[#f4f4f6]">
+          ₹500 – ₹1,500
+        </button>
+        <button data-preset="1500-3500" onclick="setBudgetPreset('1500-3500', 1500, 3500)" class="budget-pill px-3.5 py-2 rounded-lg text-xs font-medium border transition bg-[#18181d] text-[#9494a0] border-[#24242b] hover:border-[#d4af37]/40 hover:text-[#f4f4f6]">
+          ₹1,500 – ₹3,500
+        </button>
+        <button data-preset="3500+" onclick="setBudgetPreset('3500+', 3500, 99999)" class="budget-pill px-3.5 py-2 rounded-lg text-xs font-medium border transition bg-[#18181d] text-[#9494a0] border-[#24242b] hover:border-[#d4af37]/40 hover:text-[#f4f4f6]">
+          ₹3,500+ Luxury
+        </button>
+      </div>
+
+      <!-- Max Budget Slider + Custom INR Input -->
+      <div class="mt-5 pt-4 border-t border-[#24242b] grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <div class="md:col-span-8">
+          <div class="flex items-center justify-between text-xs mb-2.5">
+            <span class="text-[#9494a0]">Maximum Budget Limit</span>
+            <span class="font-semibold text-[#d4af37]" id="sliderValueLabel">Up to ₹10,000+ (No Limit)</span>
+          </div>
+          <input
+            id="budgetSlider"
+            type="range"
+            min="300"
+            max="10000"
+            step="100"
+            value="10000"
+            oninput="handleSliderChange(this.value)"
+            class="w-full editorial-slider"
+          />
+          <div class="flex justify-between text-[10px] text-[#686875] mt-1.5">
+            <span>₹300</span>
+            <span>₹1,500</span>
+            <span>₹3,500</span>
+            <span>₹6,500</span>
+            <span>₹10,000+</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-4">
+          <label for="customMaxInput" class="block text-[11px] text-[#9494a0] mb-1.5">Custom Max Amount (INR)</label>
+          <div class="flex items-center bg-[#0a0a0c] border border-[#24242b] focus-within:border-[#d4af37]/70 rounded-lg px-3 py-2">
+            <span class="text-[#d4af37] font-medium text-sm mr-2">₹</span>
+            <input
+              id="customMaxInput"
+              type="number"
+              min="100"
+              max="100000"
+              placeholder="e.g. 1200"
+              oninput="handleCustomInput(this.value)"
+              class="w-full bg-transparent text-[#f4f4f6] text-sm font-medium placeholder-[#52525e] focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Category Navigation Strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto mt-6">
+      <a href="#sec-perfumes" class="p-4 rounded-xl bg-[#121216] border border-[#24242b] hover:border-[#d4af37]/50 transition text-left group">
+        <div class="text-[10px] uppercase tracking-[0.18em] text-[#d4af37]">01</div>
+        <div class="text-sm font-semibold text-[#f4f4f6] mt-1 group-hover:text-[#d4af37] transition">Signature Perfumes</div>
+        <div class="text-[11px] text-[#9494a0] mt-0.5">Lattafa, Afnan, Ajmal, Rasasi</div>
+      </a>
+      <a href="#sec-clones" class="p-4 rounded-xl bg-[#121216] border border-[#24242b] hover:border-[#d4af37]/50 transition text-left group">
+        <div class="text-[10px] uppercase tracking-[0.18em] text-[#d4af37]">02</div>
+        <div class="text-sm font-semibold text-[#f4f4f6] mt-1 group-hover:text-[#d4af37] transition">Inspired & Clones</div>
+        <div class="text-[11px] text-[#9494a0] mt-0.5">Creed, Dior, Tom Ford, BR540</div>
+      </a>
+      <a href="#sec-skincare" class="p-4 rounded-xl bg-[#121216] border border-[#24242b] hover:border-[#d4af37]/50 transition text-left group">
+        <div class="text-[10px] uppercase tracking-[0.18em] text-[#d4af37]">03</div>
+        <div class="text-sm font-semibold text-[#f4f4f6] mt-1 group-hover:text-[#d4af37] transition">Skincare Essentials</div>
+        <div class="text-[11px] text-[#9494a0] mt-0.5">Minimalist, CeraVe, Cetaphil</div>
+      </a>
+      <a href="#sec-haircare" class="p-4 rounded-xl bg-[#121216] border border-[#24242b] hover:border-[#d4af37]/50 transition text-left group">
+        <div class="text-[10px] uppercase tracking-[0.18em] text-[#d4af37]">04</div>
+        <div class="text-sm font-semibold text-[#f4f4f6] mt-1 group-hover:text-[#d4af37] transition">Hair Care & Styling</div>
+        <div class="text-[11px] text-[#9494a0] mt-0.5">Olaplex, Kerastase, L'Oréal</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Smart Instant Live Comparison Panel -->
+  <section id="instantSearchSection" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pb-12">
+    <div class="rounded-2xl bg-[#121216] border border-[#d4af37]/40 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#24242b]">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Instant Comparison Engine</span>
+          <h2 id="instantSearchHeading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#f4f4f6] mt-0.5">Live Match</h2>
+        </div>
+        <span id="instantBudgetTag" class="text-xs px-3 py-1 rounded-md bg-[#18181d] text-[#9494a0] border border-[#24242b]">
+          Real-Time Query
+        </span>
+      </div>
+      <div id="instantSearchBody" class="mt-5"></div>
+    </div>
+  </section>
+
+  <!-- Main Four Structured Editorial Sections -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 space-y-20 pb-20">
+
+    <!-- SECTION 01: SIGNATURE PERFUMES -->
+    <section id="sec-perfumes" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#24242b] pb-4 mb-8">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-medium">01 / Signature Fragrances</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#f4f4f6] mt-1">Signature & Middle Eastern Perfumes</h2>
+          <p class="text-[#9494a0] text-xs sm:text-sm mt-1">Honest head-to-head evaluations across Lattafa, Afnan, Rasasi, Ahmed Al Maghribi, Ajmal, Titan Skinn, and Bella Vita.</p>
+        </div>
+        <span id="count-perfumes" class="text-xs text-[#9494a0] font-medium mt-2 sm:mt-0"></span>
+      </div>
+      <div id="grid-perfumes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- SECTION 02: INSPIRED & CLONE SCENTS -->
+    <section id="sec-clones" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#24242b] pb-4 mb-8">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-medium">02 / Designer Alternatives</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#f4f4f6] mt-1">Inspired & Clone Scents</h2>
+          <p class="text-[#9494a0] text-xs sm:text-sm mt-1">High-accuracy alternatives to Creed Aventus, Baccarat Rouge 540, Dior Sauvage, Tom Ford, and PDM Layton with verified savings.</p>
+        </div>
+        <span id="count-clones" class="text-xs text-[#9494a0] font-medium mt-2 sm:mt-0"></span>
+      </div>
+      <div id="grid-clones" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- SECTION 03: SKINCARE ESSENTIALS -->
+    <section id="sec-skincare" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#24242b] pb-4 mb-8">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-medium">03 / Clinical & Daily Care</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#f4f4f6] mt-1">Skincare Essentials</h2>
+          <p class="text-[#9494a0] text-xs sm:text-sm mt-1">Ingredient-focused comparisons of Minimalist, Pilgrim, The Derma Co, Cetaphil, CeraVe, Dot & Key, and Neutrogena.</p>
+        </div>
+        <span id="count-skincare" class="text-xs text-[#9494a0] font-medium mt-2 sm:mt-0"></span>
+      </div>
+      <div id="grid-skincare" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- SECTION 04: HAIR CARE & STYLING -->
+    <section id="sec-haircare" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#24242b] pb-4 mb-8">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-medium">04 / Repair & Nourishment</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#f4f4f6] mt-1">Hair Care & Styling</h2>
+          <p class="text-[#9494a0] text-xs sm:text-sm mt-1">Salon luxury vs drugstore value across Olaplex, Kerastase, L'Oréal Professionnel, Dove, WishCare, Schwarzkopf, and Streax.</p>
+        </div>
+        <span id="count-haircare" class="text-xs text-[#9494a0] font-medium mt-2 sm:mt-0"></span>
+      </div>
+      <div id="grid-haircare" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ASK A QUESTION SECTION -->
+    <section id="ask-section" class="scroll-mt-20 pt-4">
+      <div class="rounded-2xl bg-[#121216] border border-[#24242b] p-6 sm:p-10">
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-8">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-medium">Editorial Desk</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#f4f4f6] mt-1">Ask a Question</h2>
+            <p class="text-[#9494a0] text-xs sm:text-sm mt-1.5">Looking for a specific fragrance clone, skin barrier routine, or budget recommendation? Submit your query below.</p>
+          </div>
+
+          <form id="questionForm" onsubmit="submitQuestion(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input id="qName" type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-lg bg-[#0a0a0c] border border-[#24242b] text-[#f4f4f6] placeholder-[#686875] text-sm focus:outline-none focus:border-[#d4af37]/70" />
+              <select id="qTopic" class="w-full px-4 py-3 rounded-lg bg-[#0a0a0c] border border-[#24242b] text-[#f4f4f6] text-sm focus:outline-none focus:border-[#d4af37]/70">
+                <option value="Signature Perfumes">Category: Signature Perfumes</option>
+                <option value="Inspired & Clones">Category: Inspired & Clones</option>
+                <option value="Skincare Essentials">Category: Skincare Essentials</option>
+                <option value="Hair Care & Styling">Category: Hair Care & Styling</option>
+              </select>
+            </div>
+            <textarea id="qText" rows="3" required placeholder="Write your question here (e.g., What is the closest clone to Bleu de Chanel under ₹2,000 in India?)" class="w-full px-4 py-3 rounded-lg bg-[#0a0a0c] border border-[#24242b] text-[#f4f4f6] placeholder-[#686875] text-sm focus:outline-none focus:border-[#d4af37]/70"></textarea>
+            <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-lg bg-[#d4af37] hover:bg-[#e0be4c] text-[#0a0a0c] font-semibold text-xs uppercase tracking-wider transition">
+              Submit Question
+            </button>
+          </form>
+
+          <!-- Curated & Live Community Q&A -->
+          <div class="mt-10 pt-8 border-t border-[#24242b]">
+            <h3 class="text-xs font-semibold text-[#9494a0] uppercase tracking-[0.18em] mb-4">Recent Inquiries</h3>
+            <div id="questionsList" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Affiliate Disclosure Footer -->
+  <footer class="border-t border-[#24242b] bg-[#08080a] py-12 px-4 sm:px-8 text-center text-xs text-[#9494a0]">
+    <div class="max-w-3xl mx-auto space-y-3">
+      <div class="font-semibold tracking-[0.22em] text-sm text-[#f4f4f6]">VERA PICK</div>
+      <p class="leading-relaxed text-[#7c7c88]">
+        <strong>Affiliate Disclosure:</strong> VERA PICK is an independent editorial comparison platform. When you purchase products through our "Check Price on Amazon" links, we may earn a small affiliate commission at zero additional cost to you.
+      </p>
+      <p class="text-[#5a5a66]">© 2026 VERA PICK India. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Side-by-Side Specification Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#121216] border border-[#2c2c35] rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl my-8">
+      <button onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-[#1c1c22] hover:bg-[#282830] text-[#9494a0] hover:text-[#f4f4f6] flex items-center justify-center text-sm transition">
+        ✕
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Curated Editorial Product Photography with Fallback
+    const IMG = {
+      perfumeDark: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80",
+      perfumeGold: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80",
+      perfumeBlue: "https://images.unsplash.com/photo-1523293182086-b589b9b40b05?auto=format&fit=crop&w=700&q=80",
+      perfumeRose: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=80",
+      serum: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80",
+      cream: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80",
+      hairMask: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=700&q=80",
+      hairOil: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"
+    };
+
+    const FALLBACK_IMG = "https://placehold.co/700x400/121216/d4af37?text=VERA+PICK";
+
+    // Amazon India Affiliate Search Helper (Replace verapick-21 with your Amazon Associates tag)
+    const amz = (query) => {
+      let url = `https://www.amazon.in/s?k=${encodeURIComponent(query)}&tag=verapick-21`;
+      if (budgetState.max < 99999) {
+        url += `&high-price=${budgetState.max}`;
+      }
+      if (budgetState.min > 0) {
+        url += `&low-price=${budgetState.min}`;
+      }
+      return url;
+    };
+
+    // Active Budget Filter State
+    let budgetState = {
+      preset: "all",
+      min: 0,
+      max: 99999
+    };
+
+    // 28 Curated Comparisons Across 4 Structured Categories
+    const ITEMS = [
+      // ================= 01. SIGNATURE PERFUMES (8) =================
+      {
+        id: "p1", cat: "perfumes", img: IMG.perfumeBlue,
+        minPrice: 2400, maxPrice: 4200,
+        badge: "Daytime Fresh vs Evening Sweet",
+        title: "Rasasi Hawas vs Afnan 9 PM",
+        itemA: "Rasasi Hawas EDP", priceA: "₹3,600 – ₹4,200",
+        itemB: "Afnan 9 PM EDP", priceB: "₹2,400 – ₹2,900",
+        longevity: "8–10 Hours (Strong Projection)",
+        bestFor: "Hawas: Warm Days & Office | 9 PM: Nights & Cooler Weather",
+        verdict: "Choose Rasasi Hawas for aquatic plum freshness that cuts through Indian summers. Opt for Afnan 9 PM if you want an addictive vanilla-apple clubbing scent at a lower price point."
+      },
+      {
+        id: "p2", cat: "perfumes", img: IMG.perfumeGold,
+        minPrice: 1850, maxPrice: 3400,
+        badge: "Ahmed Al Maghribi Icons",
+        title: "Ahmed Al Maghribi Kaaf vs Marj",
+        itemA: "Ahmed Kaaf EDP", priceA: "₹1,850 – ₹2,200",
+        itemB: "Ahmed Marj EDP", priceB: "₹2,900 – ₹3,400",
+        longevity: "10–12+ Hours on Fabric",
+        bestFor: "Kaaf: Crisp Daily Wear | Marj: Formal Weddings & Oud",
+        verdict: "Kaaf delivers a clean, watermelon-musk freshness ideal for everyday wear. Marj is a dense, opulent Arabic oud-amber extrait crafted strictly for festive evenings."
+      },
+      {
+        id: "p3", cat: "perfumes", img: IMG.perfumeDark,
+        minPrice: 1650, maxPrice: 2500,
+        badge: "Lattafa Signatures",
+        title: "Lattafa Asad vs Lattafa Khamrah",
+        itemA: "Lattafa Asad", priceA: "₹1,650 – ₹1,950",
+        itemB: "Lattafa Khamrah", priceB: "₹2,100 – ₹2,500",
+        longevity: "8–10 Hours",
+        bestFor: "Asad: Bold Spicy | Khamrah: Unisex Gourmand Cinnamon",
+        verdict: "Asad leans masculine with black pepper, tobacco, and vanilla (reminiscent of Sauvage Elixir). Khamrah is a crowd-pleasing unisex blend of cinnamon, dates, and praline."
+      },
+      {
+        id: "p4", cat: "perfumes", img: IMG.perfumeGold,
+        minPrice: 350, maxPrice: 599,
+        badge: "Everyday Value Under ₹600",
+        title: "Bella Vita White Oud vs Wild Stone Edge",
+        itemA: "Bella Vita White Oud", priceA: "₹499 – ₹599",
+        itemB: "Wild Stone Edge EDP", priceB: "₹350 – ₹450",
+        longevity: "4–5 Hours",
+        bestFor: "White Oud: Soft Unisex | Edge: Casual Daytime",
+        verdict: "Two of the strongest budget performers in India. White Oud offers a smooth, creamy unisex warmth, while Wild Stone Edge delivers sweet bubblegum freshness similar to Hawas."
+      },
+      {
+        id: "p5", cat: "perfumes", img: IMG.perfumeRose,
+        minPrice: 1600, maxPrice: 2800,
+        badge: "House of Ajmal",
+        title: "Ajmal Wisal Dhahab vs Ajmal Kuro",
+        itemA: "Ajmal Wisal Dhahab", priceA: "₹2,300 – ₹2,800",
+        itemB: "Ajmal Kuro EDP", priceB: "₹1,600 – ₹2,000",
+        longevity: "7–9 Hours",
+        bestFor: "Wisal Dhahab: Traditional Occasions | Kuro: Clean Office",
+        verdict: "Wisal Dhahab pairs rose, pear, and sandalwood for celebratory gatherings. Kuro is a crisp, peppery aromatic fragrance built for daily professional settings."
+      },
+      {
+        id: "p6", cat: "perfumes", img: IMG.perfumeDark,
+        minPrice: 1800, maxPrice: 3800,
+        badge: "Resinous Oud & Saffron",
+        title: "Ahmed Bin Shaikh vs Lattafa Oud for Glory",
+        itemA: "Ahmed Bin Shaikh", priceA: "₹3,200 – ₹3,800",
+        itemB: "Lattafa Bade'e Al Oud", priceB: "₹1,800 – ₹2,200",
+        longevity: "10–12 Hours",
+        bestFor: "Evening Wear, Winter & Oud Enthusiasts",
+        verdict: "Both capture rich saffron-oud opulence. Bade'e Al Oud gives remarkable value under ₹2,000, whereas Bin Shaikh offers deeper natural oil concentration and smoother dry-down."
+      },
+      {
+        id: "p7", cat: "perfumes", img: IMG.perfumeBlue,
+        minPrice: 499, maxPrice: 2600,
+        badge: "Indian Fragrance Houses",
+        title: "Titan Skinn Raw vs Bella Vita CEO Man",
+        itemA: "Titan Skinn Raw (100ml)", priceA: "₹2,200 – ₹2,600",
+        itemB: "Bella Vita CEO Man", priceB: "₹499 – ₹599",
+        longevity: "Raw: 6–7 Hours | CEO: 4 Hours",
+        bestFor: "Corporate, Interviews & Daily Rotation",
+        verdict: "Formulated by French master perfumers, Titan Skinn Raw offers refined bergamot-patchouli quality. CEO Man serves as a dependable entry-level option under ₹500."
+      },
+      {
+        id: "p8", cat: "perfumes", img: IMG.perfumeRose,
+        minPrice: 1800, maxPrice: 2600,
+        badge: "Unisex & Floral",
+        title: "Lattafa Yara (Pink) vs Ahmed Oud & Roses",
+        itemA: "Lattafa Yara EDP", priceA: "₹1,800 – ₹2,200",
+        itemB: "Ahmed Oud & Roses", priceB: "₹2,200 – ₹2,600",
+        longevity: "7–9 Hours",
+        bestFor: "Yara: Creamy Vanilla Orchid | Oud & Roses: Turkish Rose",
+        verdict: "Lattafa Yara is an airy, whipped-vanilla floral favorite for effortless daily wear. Oud & Roses projects a bolder, long-lasting damask rose and white oud trail."
+      },
+
+      // ================= 02. INSPIRED & CLONE SCENTS (8) =================
+      {
+        id: "c1", cat: "clones", img: IMG.perfumeDark,
+        minPrice: 3400, maxPrice: 4100,
+        badge: "92% Similarity • Save ₹24,000",
+        title: "Creed Aventus (₹28,000) vs Armaf Club De Nuit Intense",
+        itemA: "Armaf CDNIM Pure Parfum", priceA: "₹3,400 – ₹4,000",
+        itemB: "Afnan Supremacy Not Only Intense", priceB: "₹3,500 – ₹4,100",
+        longevity: "9–11 Hours",
+        bestFor: "Signature Smoky Pineapple & Birch DNA",
+        verdict: "Armaf CDNIM Pure Parfum remains the benchmark alternative to Creed Aventus's smoky birch dry-down. Prefer a juicier blackcurrant-oakmoss opening? Choose Afnan SNOI."
+      },
+      {
+        id: "c2", cat: "clones", img: IMG.perfumeRose,
+        minPrice: 1400, maxPrice: 3800,
+        badge: "90% Similarity • Save ₹26,000",
+        title: "Baccarat Rouge 540 (₹30,000) vs Armaf Untold / Ana Abiyedh",
+        itemA: "Armaf Club De Nuit Untold", priceA: "₹3,200 – ₹3,800",
+        itemB: "Lattafa Ana Abiyedh Rouge", priceB: "₹1,400 – ₹1,700",
+        longevity: "8–10 Hours",
+        bestFor: "Airy Saffron, Amberwood & Spun Sugar",
+        verdict: "Armaf Untold replicates the crystalline saffron-ambergris aura of BR540 with remarkable accuracy. Lattafa Ana Abiyedh Rouge captures the same DNA at half the cost."
+      },
+      {
+        id: "c3", cat: "clones", img: IMG.perfumeBlue,
+        minPrice: 1600, maxPrice: 2800,
+        badge: "90% Similarity • Save ₹10,000",
+        title: "Dior Sauvage (₹12,500) vs Afnan Modest Une / Ajmal Kuro",
+        itemA: "Afnan Modest Une EDP", priceA: "₹2,400 – ₹2,800",
+        itemB: "Ajmal Kuro EDP", priceB: "₹1,600 – ₹2,000",
+        longevity: "7–9 Hours",
+        bestFor: "Versatile Ambroxan & Sichuan Pepper Freshness",
+        verdict: "Afnan Modest Une mirrors the smooth bergamot-ambroxan balance of Dior Sauvage EDT/EDP. Ajmal Kuro offers a slightly spicier, budget-friendly alternative."
+      },
+      {
+        id: "c4", cat: "clones", img: IMG.perfumeBlue,
+        minPrice: 1500, maxPrice: 3900,
+        badge: "88% Similarity • Save ₹10,000",
+        title: "Bleu de Chanel (₹13,500) vs Armaf Blue Iconic / Tag Him",
+        itemA: "Armaf Club De Nuit Blue Iconic", priceA: "₹3,300 – ₹3,900",
+        itemB: "Armaf Tag Him EDP", priceB: "₹1,500 – ₹1,850",
+        longevity: "7–8 Hours",
+        bestFor: "Refined Grapefruit, Ginger & Incense Woods",
+        verdict: "Blue Iconic captures the creamy incense-citrus depth of Bleu de Chanel EDP. For an everyday office budget under ₹1,800, Tag Him performs reliably."
+      },
+      {
+        id: "c5", cat: "clones", img: IMG.perfumeBlue,
+        minPrice: 1400, maxPrice: 1950,
+        badge: "91% Similarity • Save ₹8,500",
+        title: "YSL Y EDP (₹10,500) vs Lattafa Fakhar Black / Yeah!",
+        itemA: "Lattafa Fakhar Black", priceA: "₹1,650 – ₹1,950",
+        itemB: "Maison Alhambra Yeah! Man", priceB: "₹1,400 – ₹1,700",
+        longevity: "6–8 Hours",
+        bestFor: "Crisp Green Apple, Sage & Tonka Bean",
+        verdict: "Lattafa Fakhar Black delivers YSL Y EDP's clean, sweet-aromatic profile with slightly softer projection—making it effortless to wear in warm weather."
+      },
+      {
+        id: "c6", cat: "clones", img: IMG.perfumeDark,
+        minPrice: 1400, maxPrice: 2800,
+        badge: "90% Similarity • Save ₹15,500",
+        title: "Tom Ford Ombré Leather (₹18,000) vs Afnan Rare Carbon",
+        itemA: "Afnan Rare Carbon", priceA: "₹2,400 – ₹2,800",
+        itemB: "Maison Alhambra Amber & Leather", priceB: "₹1,400 – ₹1,700",
+        longevity: "8–10 Hours",
+        bestFor: "Supple Black Leather, Violet Leaf & Raspberry",
+        verdict: "Afnan Rare Carbon softens the raw leather edge with subtle raspberry and floral nuances, closely echoing Tom Ford Ombré Leather for evening wear."
+      },
+      {
+        id: "c7", cat: "clones", img: IMG.perfumeGold,
+        minPrice: 2400, maxPrice: 3700,
+        badge: "90% Similarity • Save ₹22,000",
+        title: "PDM Layton (₹25,000) vs Detour Noir / Woods Dusk",
+        itemA: "Al Haramain Detour Noir", priceA: "₹2,400 – ₹2,900",
+        itemB: "The Woods Collection Dusk", priceB: "₹3,200 – ₹3,700",
+        longevity: "8–9 Hours",
+        bestFor: "Spiced Apple, Cardamom & Creamy Vanilla",
+        verdict: "Al Haramain Detour Noir is globally recognized as the highest-value clone of Parfums de Marly Layton, offering rich mentholated apple-vanilla warmth."
+      },
+      {
+        id: "c8", cat: "clones", img: IMG.perfumeRose,
+        minPrice: 1300, maxPrice: 1700,
+        badge: "92% Similarity • Save ₹9,000",
+        title: "Carolina Herrera Good Girl (₹10,500) vs Bint Hooran",
+        itemA: "Ard Al Zaafaran Bint Hooran", priceA: "₹1,300 – ₹1,650",
+        itemB: "Maison Alhambra Qimmah Woman", priceB: "₹1,400 – ₹1,700",
+        longevity: "7–8 Hours",
+        bestFor: "Roasted Coffee, Almond, Tuberose & Cacao",
+        verdict: "Bint Hooran faithfully recreates Good Girl's seductive blend of white florals, almond, and dark cocoa at a fraction of designer pricing."
+      },
+
+      // ================= 03. SKINCARE ESSENTIALS (6) =================
+      {
+        id: "s1", cat: "skincare", img: IMG.serum,
+        minPrice: 399, maxPrice: 599,
+        badge: "Blemish & Sebum Control",
+        title: "Pilgrim 10% Niacinamide vs Minimalist 10% Niacinamide",
+        itemA: "Pilgrim 10% Niacinamide Serum", priceA: "₹399 – ₹499",
+        itemB: "Minimalist 10% Niacinamide", priceB: "₹549 – ₹599",
+        longevity: "30ml (6–8 Weeks Daily Use)",
+        bestFor: "Post-Acne Marks, Enlarged Pores & Excess Oil",
+        verdict: "Minimalist pairs 10% Niacinamide with Zinc PCA in a fragrance-free aloe base for superior oil regulation. Pilgrim is lighter in texture and slightly more economical."
+      },
+      {
+        id: "s2", cat: "skincare", img: IMG.serum,
+        minPrice: 249, maxPrice: 299,
+        badge: "Congested & Acne-Prone Skin",
+        title: "The Derma Co 2% Sali-Cinamide vs Minimalist 2% Salicylic",
+        itemA: "Derma Co Sali-Cinamide Face Wash", priceA: "₹249 – ₹299",
+        itemB: "Minimalist 2% Salicylic Cleanser", priceB: "₹279 – ₹299",
+        longevity: "Morning & Evening Cleansing",
+        bestFor: "Blackheads, Whiteheads & Active Breakouts",
+        verdict: "The Derma Co combines BHA with Niacinamide to calm redness while unclogging pores. Minimalist adds LHA for gentle surface exfoliation without stripping moisture."
+      },
+      {
+        id: "s3", cat: "skincare", img: IMG.cream,
+        minPrice: 395, maxPrice: 449,
+        badge: "Zero White Cast SPF 50",
+        title: "The Derma Co 1% Hyaluronic vs Dot & Key Watermelon",
+        itemA: "Derma Co 1% Hyaluronic Aqua Gel", priceA: "₹399 – ₹449",
+        itemB: "Dot & Key Watermelon Cooling SPF 50", priceB: "₹395 – ₹445",
+        longevity: "SPF 50 PA++++ Broad Spectrum",
+        bestFor: "Humid Weather & Oily-to-Combination Skin",
+        verdict: "Both absorb invisibly with zero white cast. Choose The Derma Co for a completely fragrance-free watery finish, or Dot & Key for a refreshing cooling sensation."
+      },
+      {
+        id: "s4", cat: "skincare", img: IMG.cream,
+        minPrice: 350, maxPrice: 550,
+        badge: "Barrier-Safe Cleansers",
+        title: "Cetaphil Gentle Cleanser vs CeraVe Foaming Cleanser",
+        itemA: "Cetaphil Gentle Skin Cleanser", priceA: "₹350 – ₹420",
+        itemB: "CeraVe Foaming Cleanser", priceB: "₹450 – ₹550",
+        longevity: "Sensitive & Compromised Skin Barrier",
+        bestFor: "Dry/Sensitive: Cetaphil | Oily/Normal: CeraVe",
+        verdict: "Cetaphil's non-foaming lotion preserves lipids on dry or sensitized skin. CeraVe Foaming adds three essential ceramides and niacinamide to cleanse excess sebum cleanly."
+      },
+      {
+        id: "s5", cat: "skincare", img: IMG.cream,
+        minPrice: 240, maxPrice: 1050,
+        badge: "Water-Gel Hydration",
+        title: "Pond's Super Light Gel vs Neutrogena Hydro Boost",
+        itemA: "Pond's Super Light Gel (100g)", priceA: "₹240 – ₹299",
+        itemB: "Neutrogena Hydro Boost (50g)", priceB: "₹850 – ₹1,050",
+        longevity: "Oil-Free Hyaluronic Hydration",
+        bestFor: "Lightweight Daytime Moisture Under Sunscreen",
+        verdict: "Pond's Super Light Gel delivers nearly identical hyaluronic acid and vitamin E water-gel hydration at roughly one-third the cost per gram of Neutrogena Hydro Boost."
+      },
+      {
+        id: "s6", cat: "skincare", img: IMG.serum,
+        minPrice: 399, maxPrice: 520,
+        badge: "Antioxidant & Radiance",
+        title: "Plum 15% Vitamin C vs Garnier Bright Complete Serum",
+        itemA: "Plum 15% Vitamin C Serum", priceA: "₹440 – ₹520",
+        itemB: "Garnier Bright Complete Serum", priceB: "₹399 – ₹499",
+        longevity: "AM Antioxidant Protection",
+        bestFor: "Dullness, Uneven Tone & Sun-Induced Pigmentation",
+        verdict: "Plum uses stable Ethyl Ascorbic Acid in a fragrance-free formula suited for sensitive skin. Garnier absorbs rapidly for immediate surface brightness."
+      },
+
+      // ================= 04. HAIR CARE & STYLING (6) =================
+      {
+        id: "h1", cat: "haircare", img: IMG.hairMask,
+        minPrice: 350, maxPrice: 950,
+        badge: "Deep Conditioning & Frizz Control",
+        title: "Dove 10-in-1 Deep Repair vs L'Oréal Absolut Repair Mask",
+        itemA: "Dove 10-in-1 Deep Repair Mask", priceA: "₹350 – ₹450",
+        itemB: "L'Oréal Professionnel Absolut Repair", priceB: "₹850 – ₹950",
+        longevity: "Weekly 5-Minute Treatment",
+        bestFor: "Dry, Coarse & Chemically Treated Strands",
+        verdict: "L'Oréal Professionnel remains the gold standard for salon protein-lipid restoration, but Dove 10-in-1 replicates roughly 85% of that slip and softness at half the price."
+      },
+      {
+        id: "h2", cat: "haircare", img: IMG.hairMask,
+        minPrice: 450, maxPrice: 3300,
+        badge: "Bond-Building Treatments",
+        title: "Olaplex No.3 (₹3,200) vs Bare Anatomy Damage Repair",
+        itemA: "Olaplex No.3 Hair Perfector", priceA: "₹2,950 – ₹3,300",
+        itemB: "Bare Anatomy Damage Repair Mask", priceB: "₹450 – ₹550",
+        longevity: "Pre-Shampoo / Weekly Bond Care",
+        bestFor: "Bleached, Highlighted & Heat-Stressed Hair",
+        verdict: "Olaplex No.3 offers patented disulfide bond repair unmatched for heavily bleached hair. For moderate heat dryness under ₹550, Bare Anatomy provides solid ceramide nourishment."
+      },
+      {
+        id: "h3", cat: "haircare", img: IMG.hairOil,
+        minPrice: 499, maxPrice: 4400,
+        badge: "Luxury vs Drugstore Shine Serum",
+        title: "Kerastase Elixir Ultime (₹4,200) vs L'Oréal Extraordinary Oil",
+        itemA: "Kerastase Elixir Ultime Serum", priceA: "₹3,900 – ₹4,400",
+        itemB: "L'Oréal Extraordinary Oil Serum", priceB: "₹499 – ₹599",
+        longevity: "2–3 Drops Post-Wash or Pre-Styling",
+        bestFor: "Glass-Like Shine, Heat Protection & Flyaway Control",
+        verdict: "Both belong to the L'Oréal parent portfolio. L'Oréal Extraordinary Oil mirrors Kerastase Elixir's lightweight floral-oil finish remarkably well for under ₹600."
+      },
+      {
+        id: "h4", cat: "haircare", img: IMG.hairOil,
+        minPrice: 599, maxPrice: 749,
+        badge: "Scalp Density & Follicle Care",
+        title: "WishCare Hair Growth Serum vs Pilgrim Redensyl Serum",
+        itemA: "WishCare Hair Growth Concentrate", priceA: "₹649 – ₹749",
+        itemB: "Pilgrim Redensyl & Anagain Serum", priceB: "₹599 – ₹699",
+        longevity: "90-Day Consistent Nightly Application",
+        bestFor: "Thinning Hairlines & Seasonal Shedding",
+        verdict: "Both combine Redensyl, Anagain, and Rosemary in a non-greasy water base. WishCare adds Caffeine and Fermented Rice Water for added root stimulation."
+      },
+      {
+        id: "h5", cat: "haircare", img: IMG.hairMask,
+        minPrice: 450, maxPrice: 699,
+        badge: "Post-Keratin Maintenance",
+        title: "Schwarzkopf Spa Essence vs TRESemmé Keratin Smooth",
+        itemA: "Schwarzkopf Spa Essence Masque", priceA: "₹599 – ₹699",
+        itemB: "TRESemmé Keratin Smooth Mask", priceB: "₹450 – ₹550",
+        longevity: "500g Salon Tub (3–4 Months)",
+        bestFor: "Smoothened, Straightened & Frizzy Hair",
+        verdict: "Schwarzkopf Spa Essence comes in a generous 500g salon jar enriched with hydro-keratin, delivering superior detangling and cost-per-wash value."
+      },
+      {
+        id: "h6", cat: "haircare", img: IMG.hairOil,
+        minPrice: 210, maxPrice: 280,
+        badge: "Daily Anti-Frizz Serums",
+        title: "Streax Walnut Serum vs Livon Anti-Frizz Serum",
+        itemA: "Streax Hair Serum (Walnut Oil)", priceA: "₹220 – ₹280",
+        itemB: "Livon Serum for Dry & Rough Hair", priceB: "₹210 – ₹260",
+        longevity: "Daily Damp-Hair Smoothing",
+        bestFor: "Thick Hair: Streax | Fine Hair: Livon",
+        verdict: "Streax offers higher viscosity and gloss suited for coarse or thick hair, whereas Livon spreads lighter without weighing down fine strands."
+      }
+    ];
+
+    // Curated Editorial Q&A Threads
+    let questions = [
+      {
+        name: "Aarav Verma",
+        topic: "Inspired & Clones",
+        text: "What is the closest alternative to Creed Aventus under ₹3,500 in India with strong projection?",
+        answer: "VERA PICK Desk: Armaf Club De Nuit Intense Man (Pure Parfum) is the most accurate smoky birch clone in that bracket. If you prefer a smoother fruity opening, consider Afnan Supremacy Not Only Intense."
+      },
+      {
+        name: "Sneha Kapoor",
+        topic: "Skincare Essentials",
+        text: "I have oily, acne-prone skin with post-blemish marks. Should I choose Pilgrim or Minimalist 10% Niacinamide?",
+        answer: "VERA PICK Desk: Minimalist 10% Niacinamide includes Zinc PCA in a fragrance-free base, making it more effective for sebum regulation on oily skin. Pair it with a broad-spectrum SPF 50 every morning."
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatINR(num) {
+      return "₹" + Number(num).toLocaleString("en-IN");
+    }
+
+    function matchesBudget(item) {
+      if (budgetState.preset === "all" && budgetState.max >= 99999) return true;
+      return item.minPrice <= budgetState.max && item.maxPrice >= budgetState.min;
+    }
+
+    function updateBudgetUI(filteredCount) {
+      const badge = document.getElementById("budgetActiveBadge");
+      const resetBtn = document.getElementById("resetBudgetBtn");
+      const instantTag = document.getElementById("instantBudgetTag");
+
+      document.querySelectorAll(".budget-pill").forEach(btn => {
+        const isActive = btn.getAttribute("data-preset") === budgetState.preset;
+        if (isActive) {
+          btn.className = "budget-pill px-3.5 py-2 rounded-lg text-xs font-semibold border transition bg-[#d4af37] text-[#0a0a0c] border-[#d4af37]";
+        } else {
+          btn.className = "budget-pill px-3.5 py-2 rounded-lg text-xs font-medium border transition bg-[#18181d] text-[#9494a0] border-[#24242b] hover:border-[#d4af37]/40 hover:text-[#f4f4f6]";
+        }
+      });
+
+      const label = filteredCount === 1 ? "Comparison" : "Comparisons";
+
+      if (budgetState.preset === "all" && budgetState.max >= 99999) {
+        badge.textContent = `All Budgets (${filteredCount} ${label})`;
+        resetBtn.classList.add("hidden");
+        instantTag.textContent = "All Budgets Active";
+      } else if (budgetState.preset === "custom") {
+        badge.textContent = `Up to ${formatINR(budgetState.max)} (${filteredCount} ${label})`;
+        resetBtn.classList.remove("hidden");
+        instantTag.textContent = `Max Budget: ${formatINR(budgetState.max)}`;
+      } else if (budgetState.preset === "3500+") {
+        badge.textContent = `₹3,500+ Luxury (${filteredCount} ${label})`;
+        resetBtn.classList.remove("hidden");
+        instantTag.textContent = "Luxury Tier (₹3,500+)";
+      } else if (budgetState.min === 0) {
+        badge.textContent = `Under ${formatINR(budgetState.max)} (${filteredCount} ${label})`;
+        resetBtn.classList.remove("hidden");
+        instantTag.textContent = `Under ${formatINR(budgetState.max)}`;
+      } else {
+        badge.textContent = `${formatINR(budgetState.min)} – ${formatINR(budgetState.max)} (${filteredCount} ${label})`;
+        resetBtn.classList.remove("hidden");
+        instantTag.textContent = `${formatINR(budgetState.min)} – ${formatINR(budgetState.max)}`;
+      }
+    }
+
+    function setBudgetPreset(preset, min, max) {
+      budgetState = { preset, min, max };
+      const slider = document.getElementById("budgetSlider");
+      const customInput = document.getElementById("customMaxInput");
+      const sliderLabel = document.getElementById("sliderValueLabel");
+
+      customInput.value = "";
+      if (max >= 10000) {
+        slider.value = 10000;
+        sliderLabel.textContent = preset === "3500+" ? "₹3,500 – ₹10,000+ Luxury" : "Up to ₹10,000+ (No Limit)";
+      } else {
+        slider.value = max;
+        sliderLabel.textContent = min > 0 ? `${formatINR(min)} – ${formatINR(max)}` : `Up to ${formatINR(max)}`;
+      }
+      applyAllFilters();
+    }
+
+    function handleSliderChange(val) {
+      const numVal = Number(val);
+      const customInput = document.getElementById("customMaxInput");
+      const sliderLabel = document.getElementById("sliderValueLabel");
+      customInput.value = numVal < 10000 ? numVal : "";
+
+      if (numVal >= 10000) {
+        budgetState = { preset: "all", min: 0, max: 99999 };
+        sliderLabel.textContent = "Up to ₹10,000+ (No Limit)";
+      } else {
+        budgetState = { preset: "custom", min: 0, max: numVal };
+        sliderLabel.textContent = `Up to ${formatINR(numVal)}`;
+      }
+      applyAllFilters();
+    }
+
+    function handleCustomInput(val) {
+      const numVal = Number(val);
+      const slider = document.getElementById("budgetSlider");
+      const sliderLabel = document.getElementById("sliderValueLabel");
+
+      if (!val || numVal <= 0) {
+        budgetState = { preset: "all", min: 0, max: 99999 };
+        slider.value = 10000;
+        sliderLabel.textContent = "Up to ₹10,000+ (No Limit)";
+      } else {
+        budgetState = { preset: "custom", min: 0, max: numVal };
+        slider.value = Math.min(numVal, 10000);
+        sliderLabel.textContent = `Up to ${formatINR(numVal)}`;
+      }
+      applyAllFilters();
+    }
+
+    function resetBudget() {
+      setBudgetPreset("all", 0, 99999);
+    }
+
+    function resetAllFilters() {
+      document.getElementById("searchInput").value = "";
+      setBudgetPreset("all", 0, 99999);
+    }
+
+    function renderCard(item) {
+      return `
+        <article class="editorial-card rounded-xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 overflow-hidden bg-[#18181d]">
+              <img src="${item.img}" alt="${escapeHtml(item.title)}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover opacity-80 hover:scale-105 transition duration-700" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121216] via-[#121216]/25 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[10px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded bg-[#0a0a0c]/85 text-[#d4af37] border border-[#2c2c35]">
+                ${escapeHtml(item.badge)}
+              </span>
+              <span class="absolute bottom-2.5 right-3 text-[11px] font-medium px-2.5 py-0.5 rounded bg-[#0a0a0c]/85 text-[#f4f4f6] border border-[#24242b]">
+                From ${formatINR(item.minPrice)}
+              </span>
+            </div>
+
+            <div class="p-5">
+              <h3 class="text-base sm:text-[17px] font-semibold text-[#f4f4f6] leading-snug">${escapeHtml(item.title)}</h3>
+              
+              <!-- Side-by-Side INR Price Comparison -->
+              <div class="grid grid-cols-2 gap-2.5 my-4 text-xs">
+                <div class="p-3 rounded-lg bg-[#0a0a0c] border border-[#24242b]">
+                  <div class="text-[#9494a0] truncate text-[11px]">${escapeHtml(item.itemA)}</div>
+                  <div class="font-semibold text-[#f4f4f6] mt-1">${escapeHtml(item.priceA)}</div>
+                </div>
+                <div class="p-3 rounded-lg bg-[#0a0a0c] border border-[#24242b]">
+                  <div class="text-[#9494a0] truncate text-[11px]">${escapeHtml(item.itemB)}</div>
+                  <div class="font-semibold text-[#d4af37] mt-1">${escapeHtml(item.priceB)}</div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-xs text-[#9494a0]">
+                <div><span class="text-[#f4f4f6] font-medium">Performance:</span> ${escapeHtml(item.longevity)}</div>
+                <div><span class="text-[#f4f4f6] font-medium">Ideal For:</span> ${escapeHtml(item.bestFor)}</div>
+              </div>
+
+              <p class="text-xs text-[#9494a0] mt-3.5 line-clamp-2 leading-relaxed border-t border-[#24242b] pt-3">
+                ${escapeHtml(item.verdict)}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-1 flex items-center gap-2.5">
+            <button onclick="openModal('${item.id}')" class="flex-1 py-2.5 px-3 rounded-lg bg-[#1c1c22] hover:bg-[#d4af37] text-[#f4f4f6] hover:text-[#0a0a0c] border border-[#2c2c35] hover:border-[#d4af37] text-xs font-semibold transition">
+              Compare Details
+            </button>
+            <a href="${amz(item.itemA)}" target="_blank" rel="nofollow sponsored noopener" class="py-2.5 px-3.5 rounded-lg bg-[#0a0a0c] hover:bg-[#1c1c22] border border-[#24242b] text-[#d4af37] text-xs font-medium transition" title="Check Price on Amazon">
+              Amazon ↗
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAllSections(list) {
+      const cats = ["perfumes", "clones", "skincare", "haircare"];
+      cats.forEach(cat => {
+        const filtered = list.filter(i => i.cat === cat);
+        const grid = document.getElementById(`grid-${cat}`);
+        const count = document.getElementById(`count-${cat}`);
+        count.textContent = `${filtered.length} ${filtered.length === 1 ? "Comparison" : "Comparisons"}`;
+        grid.innerHTML = filtered.length
+          ? filtered.map(renderCard).join("")
+          : `<div class="col-span-full text-center py-10 text-xs text-[#9494a0] bg-[#121216] border border-[#24242b] rounded-xl px-4">
+              No curated comparisons in this category match your current budget range. Increase your maximum budget above or select <strong class="text-[#f4f4f6]">All Budgets</strong>.
+            </div>`;
+      });
+    }
+
+    // Unified Search + Budget Filter Engine
+    function applyAllFilters() {
+      const rawQuery = document.getElementById("searchInput").value;
+      const q = rawQuery.trim();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const instantSec = document.getElementById("instantSearchSection");
+      const instantHeading = document.getElementById("instantSearchHeading");
+      const instantBody = document.getElementById("instantSearchBody");
+
+      const budgetMatched = ITEMS.filter(matchesBudget);
+
+      if (!q) {
+        clearBtn.classList.add("hidden");
+        instantSec.classList.add("hidden");
+        renderAllSections(budgetMatched);
+        updateBudgetUI(budgetMatched.length);
+        return;
+      }
+
+      clearBtn.classList.remove("hidden");
+      const lower = q.toLowerCase();
+
+      const matches = budgetMatched.filter(item =>
+        item.title.toLowerCase().includes(lower) ||
+        item.itemA.toLowerCase().includes(lower) ||
+        item.itemB.toLowerCase().includes(lower) ||
+        item.badge.toLowerCase().includes(lower) ||
+        item.verdict.toLowerCase().includes(lower) ||
+        item.bestFor.toLowerCase().includes(lower)
+      );
+
+      renderAllSections(matches);
+      updateBudgetUI(matches.length);
+      instantSec.classList.remove("hidden");
+
+      const budgetNote = budgetState.max < 99999
+        ? ` — Under ${formatINR(budgetState.max)}`
+        : "";
+
+      // Detect "Product A vs Product B" Live Comparison
+      const vsSplit = q.split(/\s+vs\.?\s+/i);
+      if (vsSplit.length >= 2 && vsSplit[0].trim() && vsSplit[1].trim()) {
+        const pA = vsSplit[0].trim();
+        const pB = vsSplit[1].trim();
+        instantHeading.textContent = `${pA} vs ${pB}${budgetNote}`;
+        instantBody.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-xl bg-[#0a0a0c] border border-[#24242b]">
+              <span class="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#d4af37]">Contender 01</span>
+              <h3 class="text-lg font-semibold text-[#f4f4f6] mt-1">${escapeHtml(pA)}</h3>
+              <ul class="text-xs text-[#9494a0] space-y-2 mt-3 leading-relaxed">
+                <li>• <strong class="text-[#f4f4f6]">Evaluation Focus:</strong> Compare concentration (EDP/Parfum) or active ingredient percentage before purchasing.</li>
+                <li>• <strong class="text-[#f4f4f6]">Budget Scope:</strong> ${budgetState.max < 99999 ? `Filtered to show listings under ${formatINR(budgetState.max)}.` : "Showing all available sizes and pack variants."}</li>
+                <li>• <strong class="text-[#f4f4f6]">Editorial Tip:</strong> Calculate cost per ml across 50ml and 100ml bottles to secure maximum value.</li>
+              </ul>
+              <a href="${amz(pA)}" target="_blank" rel="nofollow sponsored noopener" class="inline-block mt-4 px-4 py-2.5 rounded-lg bg-[#d4af37] hover:bg-[#e0be4c] text-[#0a0a0c] font-semibold text-xs transition">
+                Check ${escapeHtml(pA)} Price on Amazon ↗
+              </a>
+            </div>
+
+            <div class="p-5 rounded-xl bg-[#0a0a0c] border border-[#24242b]">
+              <span class="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#9494a0]">Contender 02</span>
+              <h3 class="text-lg font-semibold text-[#f4f4f6] mt-1">${escapeHtml(pB)}</h3>
+              <ul class="text-xs text-[#9494a0] space-y-2 mt-3 leading-relaxed">
+                <li>• <strong class="text-[#f4f4f6]">Evaluation Focus:</strong> Assess dry-down longevity, formulation base, and verified buyer feedback.</li>
+                <li>• <strong class="text-[#f4f4f6]">Budget Scope:</strong> ${budgetState.max < 99999 ? `Filtered to show listings under ${formatINR(budgetState.max)}.` : "Showing all available sizes and pack variants."}</li>
+                <li>• <strong class="text-[#f4f4f6]">Editorial Tip:</strong> Choose the lighter, fresher profile for daily daytime wear and richer notes for evening occasions.</li>
+              </ul>
+              <a href="${amz(pB)}" target="_blank" rel="nofollow sponsored noopener" class="inline-block mt-4 px-4 py-2.5 rounded-lg bg-[#1c1c22] hover:bg-[#282830] border border-[#2c2c35] text-[#f4f4f6] font-semibold text-xs transition">
+                Check ${escapeHtml(pB)} Price on Amazon ↗
+              </a>
+            </div>
+          </div>
+          ${matches.length ? `<div class="mt-4 pt-3.5 border-t border-[#24242b] text-xs text-[#d4af37]">Showing ${matches.length} matching editorial ${matches.length === 1 ? "comparison" : "comparisons"} in the sections below.</div>` : ""}
+        `;
+      } else {
+        // Single Product or Brand Lookup
+        instantHeading.textContent = `"${q}"${budgetNote}`;
+        instantBody.innerHTML = `
+          <div class="p-5 rounded-xl bg-[#0a0a0c] border border-[#24242b] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="text-sm font-semibold text-[#f4f4f6]">${escapeHtml(q)} — Live Price & Clone Lookup</div>
+              <p class="text-xs text-[#9494a0] leading-relaxed">
+                ${matches.length
+                  ? `Found <strong class="text-[#f4f4f6]">${matches.length} curated ${matches.length === 1 ? "comparison" : "comparisons"}</strong> matching "${escapeHtml(q)}" within your budget below.`
+                  : `Check real-time Indian pricing, verified seller ratings, and closest inspired alternatives for <strong class="text-[#f4f4f6]">"${escapeHtml(q)}"</strong> directly via Amazon.`
+                }
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <a href="${amz(q)}" target="_blank" rel="nofollow sponsored noopener" class="px-4 py-2.5 rounded-lg bg-[#d4af37] hover:bg-[#e0be4c] text-[#0a0a0c] font-semibold text-xs transition">
+                Check Price on Amazon ↗
+              </a>
+              <a href="${amz(q + ' clone alternative')}" target="_blank" rel="nofollow sponsored noopener" class="px-4 py-2.5 rounded-lg bg-[#18181d] hover:bg-[#222229] border border-[#2c2c35] text-[#f4f4f6] font-medium text-xs transition">
+                Explore Clones & Alternatives ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function quickSearch(text) {
+      const input = document.getElementById("searchInput");
+      input.value = text;
+      applyAllFilters();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      applyAllFilters();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", applyAllFilters);
+
+    // Refined Side-by-Side Specification Modal
+    function openModal(id) {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById("modalContent").innerHTML = `
+        <div class="flex items-center gap-4 mb-6 pr-8">
+          <img src="${item.img}" alt="${escapeHtml(item.title)}" onerror="this.src='${FALLBACK_IMG}'" class="w-20 h-20 rounded-xl object-cover border border-[#24242b] shrink-0" />
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#d4af37]">${escapeHtml(item.badge)}</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#f4f4f6] mt-0.5">${escapeHtml(item.title)}</h3>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[#24242b] mb-6">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-[#18181d] text-[#9494a0]">
+              <tr>
+                <th class="p-3.5 font-medium">Specification</th>
+                <th class="p-3.5 font-semibold text-[#f4f4f6]">${escapeHtml(item.itemA)}</th>
+                <th class="p-3.5 font-semibold text-[#d4af37]">${escapeHtml(item.itemB)}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#24242b] text-[#9494a0]">
+              <tr>
+                <td class="p-3.5 font-medium text-[#f4f4f6]">Price Range (INR)</td>
+                <td class="p-3.5 font-semibold text-[#f4f4f6]">${escapeHtml(item.priceA)}</td>
+                <td class="p-3.5 font-semibold text-[#d4af37]">${escapeHtml(item.priceB)}</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-medium text-[#f4f4f6]">Longevity / Usage</td>
+                <td class="p-3.5" colspan="2">${escapeHtml(item.longevity)}</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-medium text-[#f4f4f6]">Recommended For</td>
+                <td class="p-3.5" colspan="2">${escapeHtml(item.bestFor)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#0a0a0c] border border-[#24242b] mb-6">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d4af37] mb-1.5">Editorial Verdict</div>
+          <p class="text-xs sm:text-sm text-[#d4d4dc] leading-relaxed">${escapeHtml(item.verdict)}</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="${amz(item.itemA)}" target="_blank" rel="nofollow sponsored noopener" class="py-3 px-4 rounded-lg bg-[#d4af37] hover:bg-[#e0be4c] text-[#0a0a0c] font-semibold text-xs text-center transition">
+            Check ${escapeHtml(item.itemA)} on Amazon ↗
+          </a>
+          <a href="${amz(item.itemB)}" target="_blank" rel="nofollow sponsored noopener" class="py-3 px-4 rounded-lg bg-[#1c1c22] hover:bg-[#26262e] border border-[#2c2c35] text-[#f4f4f6] font-semibold text-xs text-center transition">
+            Check ${escapeHtml(item.itemB)} on Amazon ↗
+          </a>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").classList.add("hidden");
+    }
+
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeModal();
+    });
+
+    // Community Q&A Rendering & Submission
+    function renderQuestions() {
+      const list = document.getElementById("questionsList");
+      list.innerHTML = questions.map(q => `
+        <div class="p-4 rounded-xl bg-[#0a0a0c] border border-[#24242b]">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="font-semibold text-[#f4f4f6]">${escapeHtml(q.name)}</span>
+            <span class="px-2.5 py-0.5 rounded bg-[#18181d] text-[#d4af37] border border-[#24242b] text-[11px]">${escapeHtml(q.topic)}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#e4e4ea] font-medium">${escapeHtml(q.text)}</p>
+          <p class="text-xs text-[#9494a0] mt-2.5 pl-3 border-l-2 border-[#d4af37] leading-relaxed">${escapeHtml(q.answer)}</p>
+        </div>
+      `).join("");
+    }
+
+    function submitQuestion(e) {
+      e.preventDefault();
+      const name = document.getElementById("qName").value.trim();
+      const topic = document.getElementById("qTopic").value;
+      const text = document.getElementById("qText").value.trim();
+      if (!name || !text) return;
+
+      questions.unshift({
+        name,
+        topic,
+        text,
+        answer: "VERA PICK Desk: Thank you for your inquiry. Use the Smart Search bar and Budget Slider above to compare live pricing and alternatives immediately."
+      });
+      renderQuestions();
+      e.target.reset();
+    }
+
+    // Initialize Application
+    applyAllFilters();
+    renderQuestions();
+  </script>
+</body>
+</html>
+```
